@@ -13,6 +13,13 @@ class Restaurants(Base):
 
 class Orders(Base):
     __tablename__ = "orders"
-    id:Mapped[int]=mapped_column(Integer, primary_key=True)
-    restaurant_id: Mapped[int]=mapped_column(ForeignKey("restaurants.id"))
-    user_name:Mapped[str]=mapped_column(String)
+
+    order_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    restaurant_id: Mapped[int] = mapped_column(ForeignKey("restaurants.id"))
+    restaurant_name: Mapped[str] = mapped_column(String)
+    user_id: Mapped[int|None] = mapped_column(Integer,nullable=True)
+    user_name: Mapped[str] = mapped_column(String)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    idempotency_key: Mapped[str | None] = mapped_column(
+        String, unique=True, index=True, nullable=True
+    )
